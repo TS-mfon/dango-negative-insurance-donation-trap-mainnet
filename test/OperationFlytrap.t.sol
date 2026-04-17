@@ -100,7 +100,7 @@ contract TrapLifecycleTest is TestBase {
 
 contract ResponseAuthorizationTest is TestBase {
     function testOnlyDroseraCanCallResponse() public {
-        DangoNegativeInsuranceDonationResponse response = new DangoNegativeInsuranceDonationResponse();
+        DangoNegativeInsuranceDonationResponse response = new DangoNegativeInsuranceDonationResponse(REGISTRY_ADDR);
         TrapAlert memory alert = TrapAlert({
             invariantId: keccak256("DANGO_DONATION_MUST_NOT_REDUCE_SOLVENCY_V2"),
             target: TARGET,
@@ -116,7 +116,7 @@ contract ResponseAuthorizationTest is TestBase {
     }
 
     function testResponseRejectsWrongInvariant() public {
-        DangoNegativeInsuranceDonationResponse response = new DangoNegativeInsuranceDonationResponse();
+        DangoNegativeInsuranceDonationResponse response = new DangoNegativeInsuranceDonationResponse(REGISTRY_ADDR);
         TrapAlert memory alert = TrapAlert(bytes32(uint256(1)), TARGET, 1, 0, block.number, ENVIRONMENT_ID, bytes(""));
         vm.prank(DROSERA);
         bool reverted;
